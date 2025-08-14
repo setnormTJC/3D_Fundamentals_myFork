@@ -48,7 +48,7 @@ void Game::Go()
 
 void Game::UpdateModel()
 {
-	if( !wnd.kbd.KeyIsPressed( VK_SPACE ) )
+	if( !wnd.kbd.KeyIsPressed( VK_SPACE ) ) //pauses rotation 
 	{
 		theta += vRot;
 	}
@@ -61,12 +61,14 @@ void Game::ComposeFrame()
 	auto vtx( star );
 	for( auto& v : vtx )
 	{
-		v *= trf;
+		v *= trf; //NOTE: row vector used here (NOT column vector)
 		v += trl;
 	}
 	for( auto i = vtx.cbegin(),end = std::prev( vtx.cend() ); i != end; i++ )
 	{
 		gfx.DrawLine( *i,*std::next( i ),Colors::White );
 	}
-	gfx.DrawLine( vtx.front(),vtx.back(),Colors::White );
+
+
+	gfx.DrawLine( vtx.front(),vtx.back(),Colors::White ); //CLOSING the polyline
 }
