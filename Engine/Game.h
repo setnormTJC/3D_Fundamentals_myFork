@@ -21,6 +21,8 @@
 #pragma once
 
 #include "Graphics.h"
+#include "Cube.h"
+#include "PubeScreenTransformer.h"
 
 class Game
 {
@@ -41,4 +43,6 @@ private:
 	/********************************/
 	/*  User Variables              */
 	/********************************/
+	Cube cube;
+	PubeScreenTransformer pst; 
 };

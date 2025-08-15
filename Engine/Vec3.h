@@ -23,7 +23,7 @@
 #include "ChiliMath.h"
 
 template <typename T>
-class _Vec3 : public _Vec2<T>
+class _Vec3 : public _Vec2<T> //note the use of inheritance
 {
 public:
 	_Vec3() {}

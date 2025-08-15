@@ -20,11 +20,13 @@
 ******************************************************************************************/
 #include "MainWindow.h"
 #include "Game.h"
+#include "Mat3.h"
 
-Game::Game( MainWindow& wnd )
+Game::Game( MainWindow& wnd/*, Cube & cube, PubeScreenTransformer& pst*/ )
 	:
-	wnd( wnd ),
-	gfx( wnd )
+	wnd( wnd ), 
+	gfx(wnd), 
+	cube(1.0f)
 {
 }
 
@@ -39,10 +41,29 @@ void Game::Go()
 void Game::UpdateModel()
 {
 }
-#include "Mat3.h"
+
 void Game::ComposeFrame()
 {
-	Vec3 v( 1.0f,1.0f,1.0f );
-	Mat3 m = Mat3::Scaling( 3.0f );
-	v *= m;
+	auto lines = cube.GetLines(); 
+
+	for (auto& v : lines.vertices)
+	{
+		v += {0.0f, 0.0f, 1.0f}; //slide box back 1 unit in z-dir.
+								//this prevents camera eye from being in middle of box 
+		pst.Transform(v); 
+	}
+
+	for (auto i = lines.indices.begin(),
+		end = lines.indices.end();
+		i != end; 
+		std::advance(i, 2)) //fancy for loop 
+	{
+		gfx.DrawLine(
+			lines.vertices[*i],
+			lines.vertices[*std::next(i)], //fancy deref. inside subscript operator 
+			Colors::White
+		);
+	}
+
+
 }
